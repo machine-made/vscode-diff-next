@@ -108,7 +108,7 @@
 ## 0.7.0
 
 - Added comparing against the working tree when Target 2 is the branch you have checked out, so the list is `git diff <target 1>` against the files on disk rather than against the branch tip, uncommitted work shows up, anything you change on disk changes the list immediately, and the file list means "what I am about to commit"
-- Added autorefresh, where the panel watches `.git/HEAD`, `refs/`, the index, and the working tree, and re-queries git after a commit, checkout, branch change, staging, or file edit made anywhere, including a terminal
+- Added autorefresh, where the panel watches the repository state, the index, and the working tree, and re-queries git after a commit, checkout, branch change, staging, or file edit made anywhere, including a terminal
 - Fixed failed validation leaving a permanent "Loading changes…" spinner by reporting an error instead
 - Changed the `↺` action to report what actually happened (deleted, restored, or already absent) and to make the row disappear once the working tree matches, instead of always editing files on disk while the list compared two commits, so deleting a file left the row exactly where it was and the extension still reported success even when it had done nothing at all, making the action visible and honest
 - Changed the `↺` action to refuse when it cannot apply, where with another branch checked out the file at that path belongs to that branch, the button is disabled and says so instead of silently deleting the wrong file
