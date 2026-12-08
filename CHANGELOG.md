@@ -5,7 +5,7 @@
 ## 0.10.1
 
 - Added a disclaimer to the README
-- Changed `simple-git` from 3.x to 4.0.2, which fixes a critical vulnerability (`GHSA-v5rq-49vh-5v5c`) in the git library the extension uses
+- Changed `simple-git` from 3.x to 4.0.2, which fixes a critical vulnerability ([GHSA-v5rq-49vh-5v5c](https://github.com/advisories/GHSA-v5rq-49vh-5v5c)) in the git library the extension uses
 
 ## 0.10.0
 
@@ -70,7 +70,7 @@
 ## 0.7.6
 
 - Added an editor context menu item **Comment selection for agent**, so you select text in a compare and leave a comment for an agent
-- Added each note as a JSON file under `.diff-next/comments/` plus one `review.json` to hand over
+- Added a JSON file for each note plus one review summary to hand over
 - Added the JSON having the file, side, line range, the exact selected text, and your comment
 
 ## 0.7.5
@@ -93,7 +93,8 @@
 
 ## 0.7.2
 
-- Added `services/fileStatus.ts` as the one definition of the file-status vocabulary, replacing the separate copies in `gitService` (status names and git's letter codes), the panel (its own letters, group order, and group labels), and the stylesheet (its own classes), which nothing tied together, so a status added on one side never appeared on the other, with DiffHost injecting the table into the panel, which no longer keeps a copy
+- Added one shared definition of the file-status vocabulary (status names, git letter codes, group order and labels, and panel classes) instead of separate copies in the git service, the panel, and the stylesheet
+- Added the host injecting the table into the panel, so the panel no longer keeps its own copy and a new status appears on both sides
 - Added behaviour following the status once, with flags on the table for "Added means the discard button deletes from disk", "deleted means there is nothing on disk to open", and "renamed takes its left side from the old path", instead of spelling those out at every call site in both the extension and the panel
 - Added `npm run smoke:status` as a test that can fail, running the table rather than matching the source that declares it: git's codes map, letters stay unique, the order covers every status, unrecognised input still renders, the rendered page parses with the table in scope, and every status has a CSS rule, and it also fails if the panel grows a second copy of the vocabulary, wired into CI
 
@@ -107,7 +108,7 @@
 ## 0.7.0
 
 - Added comparing against the working tree when Target 2 is the branch you have checked out, so the list is `git diff <target 1>` against the files on disk rather than against the branch tip, uncommitted work shows up, anything you change on disk changes the list immediately, and the file list means "what I am about to commit"
-- Added autorefresh, where the panel watches `.git/HEAD`, `refs/`, the index, and the working tree, and re-queries git within about a second of a commit, checkout, branch change, staging, or file edit made anywhere, including a terminal
+- Added autorefresh, where the panel watches `.git/HEAD`, `refs/`, the index, and the working tree, and re-queries git after a commit, checkout, branch change, staging, or file edit made anywhere, including a terminal
 - Fixed failed validation leaving a permanent "Loading changes…" spinner by reporting an error instead
 - Changed the `↺` action to report what actually happened (deleted, restored, or already absent) and to make the row disappear once the working tree matches, instead of always editing files on disk while the list compared two commits, so deleting a file left the row exactly where it was and the extension still reported success even when it had done nothing at all, making the action visible and honest
 - Changed the `↺` action to refuse when it cannot apply, where with another branch checked out the file at that path belongs to that branch, the button is disabled and says so instead of silently deleting the wrong file
@@ -122,10 +123,10 @@
 
 ## 0.5.0
 
-- Added harmonization with `vscode-pdf Next` in settings and release process, with the same settings and the same release process
-- Added a tag-driven **Release workflow**: pushing `vX.Y.Z` verifies, packages, attaches the VSIX to a GitHub Release, and publishes to Marketplace/Open VSX once the PATs are configured, with the same guardrails as vscode-pdf-next (SHA-pinned actions, tag/version validation, protected environment)
+- Added workspace settings for this extension
+- Added a tag-driven **Release workflow**: pushing `vX.Y.Z` verifies, packages, attaches the VSIX to a GitHub Release, and publishes to Marketplace/Open VSX once the PATs are configured, with SHA-pinned actions, tag/version validation, and a protected environment
 - Improved CI to the family standard with least-privilege permissions, concurrency groups, Node 22, a production-dependency audit, and `workflow_dispatch`
-- Changed TypeScript to stricter settings (`ES2022`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`) matching the sibling repo
+- Changed TypeScript to stricter settings (`ES2022`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`)
 - Changed the engines floor to VS Code 1.95 and declared `untrustedWorkspaces.supported: false`, so the extension stays disabled in Restricted Mode because it runs git
 - Changed `SECURITY.md` to the family format with an audit-history table, and added `docs/RELEASING.md` and shared `.vscode` workspace settings
 
@@ -133,10 +134,10 @@
 
 - Fixed `simple-git` being below known RCE advisories (`GHSA-jcxm-m3jx-f287` and friends) by upgrading past them, as a security update
 - Fixed crafted branch names opening an HTML-injection path by rendering error messages as text, with a nonce-based webview CSP and no more `unsafe-inline` scripts
-- Fixed `--numstat` rename parsing (`old => new`) creating phantom "modified" entries, so renamed files now carry correct +/− counts
+- Fixed `--numstat` rename parsing (`old => new`) creating phantom "modified" entries, so renamed files use the parsed +/− counts
 - Fixed unicode and unusual filenames by using NUL-separated (`-z`) git output everywhere
 - Fixed renamed/copied files diffing old path ↔ new path instead of an empty left side
-- Fixed cross-repo discard copying blob bytes (`cat-file`), so binary files survive unchanged
+- Fixed cross-repo discard by copying blob bytes with `cat-file`
 - Improved validation of every ref and path arriving from the webview or virtual-document URIs, where refs must not look like git flags and paths must be repo-relative with no `..` escapes
 - Improved containment of discard/restore writes inside the target repository root
 - Changed the default branch name from `master` to `main`, and releases are now tagged `vX.Y.Z`
@@ -174,7 +175,7 @@
 
 ## 0.2.5
 
-- Improved open speed with a parallel workspace git probe, a 60 s repo-list cache, and a debounced double diff
+- Improved workspace probing with parallel git checks, a 60 s repo-list cache, and a debounced double diff
 - Changed commit-history fetch to be skipped for cross-repo compares, which have no shared graph
 
 ## 0.2.4
@@ -221,7 +222,7 @@
 
 ## 0.1.0
 
-- Added publishing as **vscode-diff Next** (`RicardoFrantz.diff-next`), in the same naming family as **vscode-pdf Next**
+- Added publishing as **vscode-diff Next**, in the same naming family as **vscode-pdf Next**
 - Added a local update script, `LICENSE`/`NOTICE`, and development notes
 - Improved commit history parsing by simplifying it and keeping subject and body as git writes them
 - Changed the activity bar, view, and commands to use the full product name `vscode-diff Next`
