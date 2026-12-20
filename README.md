@@ -101,8 +101,7 @@ code --install-extension diff-next-<version>.vsix --force
 The id is `RicardoFrantz.diff-next` on the
 [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=RicardoFrantz.diff-next)
 and on the [Open VSX Registry](https://open-vsx.org/extension/RicardoFrantz/diff-next)
-(VSCodium, Cursor, Windsurf and other editors that install from there). Each
-release goes to both.
+(VSCodium, Cursor, Windsurf and other editors that install from there).
 
 ## Usage
 
