@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/machine-made/vscode-diff-next/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/machine-made/vscode-diff-next/actions/workflows/ci.yml)
 [![Marketplace](https://vsmarketplacebadges.dev/version/RicardoFrantz.diff-next.svg)](https://marketplace.visualstudio.com/items?itemName=RicardoFrantz.diff-next)
+[![Open VSX](https://img.shields.io/open-vsx/v/RicardoFrantz/diff-next?label=Open%20VSX)](https://open-vsx.org/extension/RicardoFrantz/diff-next)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![GitHub](https://img.shields.io/badge/github-vscode--diff--next-blue)](https://github.com/machine-made/vscode-diff-next)
 
@@ -97,7 +98,11 @@ npm run package   # bundles production deps (simple-git); do not use --no-depend
 code --install-extension diff-next-<version>.vsix --force
 ```
 
-Marketplace id once published: `RicardoFrantz.diff-next`.
+The id is `RicardoFrantz.diff-next` on the
+[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=RicardoFrantz.diff-next)
+and on the [Open VSX Registry](https://open-vsx.org/extension/RicardoFrantz/diff-next)
+(VSCodium, Cursor, Windsurf and other editors that install from there). Each
+release goes to both.
 
 ## Usage
 
