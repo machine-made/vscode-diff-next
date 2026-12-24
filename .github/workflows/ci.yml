@@ -23,7 +23,8 @@ jobs:
       # One failing platform should not hide results from the others.
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # Use Intel capacity; macos-latest ARM64 jobs can expire before startup.
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
 
