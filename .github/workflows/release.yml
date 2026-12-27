@@ -45,10 +45,10 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-          cache: npm
+          package-manager-cache: false
 
       - name: Validate release tag and package version
         id: validate_release
@@ -74,14 +74,18 @@ jobs:
 
       - name: Decide whether to publish registries
         id: publish_gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          CONFIRM_PUBLISH: ${{ inputs.confirm_publish }}
         run: |
           SHOULD_PUBLISH=false
-          if [ "${{ github.event_name }}" = "push" ]; then
+          if [ "$EVENT_NAME" = "push" ]; then
             # Version tags publish automatically after verification.
             SHOULD_PUBLISH=true
-          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] \
-            && [ "${{ inputs.dry_run }}" = "false" ] \
-            && [ "${{ inputs.confirm_publish }}" = "publish ${{ inputs.release_tag }}" ]; then
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ] \
+            && [ "$DRY_RUN" = "false" ] \
+            && [ "$CONFIRM_PUBLISH" = "publish $RELEASE_TAG" ]; then
             SHOULD_PUBLISH=true
           fi
           echo "should_publish=$SHOULD_PUBLISH" >> "$GITHUB_OUTPUT"
