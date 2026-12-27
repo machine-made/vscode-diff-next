@@ -2,6 +2,7 @@
 node = "22.16.0"
 actionlint = "1.7.12"
 shellcheck = "0.12.0"
+zizmor = "1.33.1"
 
 [tasks.check]
 run = '''
@@ -14,4 +15,5 @@ npm run compile
 npm run smoke
 npm audit --omit=dev --audit-level=high
 SHELLCHECK_OPTS="--severity=warning" actionlint .github/workflows/*.yml
+zizmor --offline --min-severity high .github/workflows
 '''
