@@ -1,0 +1,17 @@
+[tools]
+node = "22.16.0"
+actionlint = "1.7.12"
+shellcheck = "0.12.0"
+
+[tasks.check]
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+npm run check:lockfile
+npm ci
+npm run lint
+npm run compile
+npm run smoke
+npm audit --omit=dev --audit-level=high
+SHELLCHECK_OPTS="--severity=warning" actionlint .github/workflows/*.yml
+'''
