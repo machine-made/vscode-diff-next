@@ -169,19 +169,12 @@
     "@types/vscode": "^1.95.0",
     "@typescript-eslint/eslint-plugin": "^8.x",
     "@typescript-eslint/parser": "^8.x",
-    "@vscode/vsce": "^3.9.2",
+    "@vscode/vsce": "^4.1.1",
     "eslint": "^9.x",
     "globals": "^15.x",
     "typescript": "^5.x"
   },
   "dependencies": {
     "simple-git": "^4.0.2"
-  },
-  "overrides": {
-    "parse5": "8.1.1",
-    "domutils": "4.1.2",
-    "css-select": "7.0.0",
-    "css-what": "8.1.0",
-    "htmlparser2": "11.0.0"
   }
 }
