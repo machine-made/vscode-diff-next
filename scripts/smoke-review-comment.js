@@ -80,4 +80,13 @@ assert.deepStrictEqual(both[1], second);
 assert.deepStrictEqual(removeAgentComment(both, second), first);
 assert.deepStrictEqual(removeAgentComment(first, entry), []);
 
+const malformedMissingField = { selected_text: 'x' };
+const mixedStored = [entry, null, 'not a comment', malformedMissingField, second];
+
+assert.deepStrictEqual(mergeAgentComments(mixedStored, entry), [entry, second, entry]);
+assert.deepStrictEqual(removeAgentComment(mixedStored, second), [entry]);
+
+assert.deepStrictEqual(mergeAgentComments(entry, second), [entry, second]);
+assert.deepStrictEqual(removeAgentComment(entry, second), [entry]);
+
 console.log('smoke-review-comment: ok');
